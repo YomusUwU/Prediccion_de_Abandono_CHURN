@@ -233,14 +233,10 @@ python gymChurn.py
 
 ---
 
-## Nota importante
+## Nota
 
 El entrenamiento puede tardar varios minutos dependiendo de las características del equipo, ya que se generan 100,000 registros y se comparan varios modelos de Machine Learning.
 
 Por esta razón, se incluye el modelo previamente entrenado en un archivo `.rar`, para que pueda ser descomprimido y utilizado directamente sin necesidad de volver a entrenar.
 
 ---
-
-## Objetivo del proyecto
-
-Desarrollar un sistema predictivo capaz de identificar clientes con riesgo de abandono en gimnasios mediante técnicas de aprendizaje automático supervisado, con el propósito de apoyar la toma de decisiones y mejorar la retención de socios.
