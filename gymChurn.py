@@ -225,7 +225,6 @@ def train_model(log):
     log("        registros por eficiencia computacional con 100,000 socios.")
     log("  " + "─" * 50)
 
-    # Muestra reducida para modelos lentos con datasets grandes
     idx_sub = np.random.RandomState(42).choice(len(X_tr), size=10000, replace=False)
     X_tr_sub = X_tr[idx_sub]
     y_tr_sub = y_train.iloc[idx_sub]
@@ -339,7 +338,7 @@ def train_model(log):
 
 
 # ═══════════════════════════════════════════════════════════
-# 4. INTERFAZ GRÁFICA — DISEÑO AMIGABLE
+# 4. INTERFAZ GRÁFICA
 # ═══════════════════════════════════════════════════════════
 class GymChurnApp(tk.Tk):
 
@@ -377,11 +376,9 @@ class GymChurnApp(tk.Tk):
         self.artifacts = None
         self._build_ui()
 
-    # ── UI Principal ──────────────────────────────────────
     def _build_ui(self):
         C = self.C
 
-        # ── Encabezado ────────────────────────────────────
         hdr = tk.Frame(self, bg=C["sidebar"], height=66)
         hdr.pack(fill="x")
         hdr.pack_propagate(False)
@@ -427,7 +424,6 @@ class GymChurnApp(tk.Tk):
             fg="#E2E8F0",
         ).pack(anchor="e")
 
-        # ── Tabs ──────────────────────────────────────────
         style = ttk.Style(self)
         style.theme_use("default")
         style.configure("App.TNotebook", background=C["bg"], borderwidth=0)
@@ -505,7 +501,6 @@ class GymChurnApp(tk.Tk):
         )
         self.btn_train.pack(side="right", padx=20, pady=14)
 
-        # Tarjeta log
         card_log = tk.Frame(
             outer, bg=C["white"], highlightthickness=1, highlightbackground=C["border"]
         )
@@ -557,7 +552,6 @@ class GymChurnApp(tk.Tk):
                 font=("Consolas", 10, "bold") if bold else ("Consolas", 10),
             )
 
-        # Barra progreso
         prog = tk.Frame(outer, bg=C["bg"])
         prog.pack(fill="x", pady=(10, 0))
         sty = ttk.Style()
@@ -626,7 +620,6 @@ class GymChurnApp(tk.Tk):
         outer = tk.Frame(parent, bg=C["bg"])
         outer.pack(fill="both", expand=True, padx=20, pady=16)
 
-        # Columna izquierda (formulario) y derecha (resultado)
         left = tk.Frame(outer, bg=C["bg"])
         right = tk.Frame(outer, bg=C["bg"])
         left.pack(side="left", fill="both", expand=True, padx=(0, 8))
@@ -648,7 +641,6 @@ class GymChurnApp(tk.Tk):
             fg=C["white"],
         ).pack(side="left", padx=16, pady=10)
 
-        # Canvas con scroll
         canvas = tk.Canvas(frm_card, bg=C["white"], highlightthickness=0)
         sb_v = ttk.Scrollbar(frm_card, orient="vertical", command=canvas.yview)
         canvas.configure(yscrollcommand=sb_v.set)
@@ -704,7 +696,6 @@ class GymChurnApp(tk.Tk):
             ("Nivel de Satisfacción (1-10)", "satisfaccion", "scale", 1.0, 10.0, 7.0),
         ]
 
-        # Estilo combobox
         style2 = ttk.Style()
         style2.configure(
             "Form.TCombobox",
@@ -826,11 +817,9 @@ class GymChurnApp(tk.Tk):
             fg=C["white"],
         ).pack(side="left", padx=16, pady=10)
 
-        # Frame de resultado dinámico (se reconstruye en cada predicción)
         self.res_body = tk.Frame(res_card, bg=C["white"])
         self.res_body.pack(fill="both", expand=True)
 
-        # Placeholder inicial
         self._show_placeholder()
 
     def _clear_result(self):
@@ -878,7 +867,6 @@ class GymChurnApp(tk.Tk):
         C = self.C
         self._clear_result()
 
-        # Scrollable resultado
         canvas = tk.Canvas(self.res_body, bg=C["white"], highlightthickness=0)
         sb = ttk.Scrollbar(self.res_body, orient="vertical", command=canvas.yview)
         canvas.configure(yscrollcommand=sb.set)
